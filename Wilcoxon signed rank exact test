@@ -1,0 +1,80 @@
+
+# The Bee Project 
+# Pre_test and Post_test 
+# Date - 28th August 2025 
+# Author - Smeeta Shrestha Ph.D
+# Research Strategist and Data analyst (Genomic and Clinical)
+# Full data 
+
+pre_data <- c(4.1,4,2.8,4.5,4.3,2.8,4.6,4,3.4,4.4,2.5,1.6,4.7,3.4,4.3)
+post_data <- c(4.82,5,4.91,5,5,4.82,4.91,5,4.91,5,4.55,4.64,4.55,4.91,5)
+# Perform the Wilcoxon Signed-Rank Test
+a <- wilcox.test(pre_data, post_data, paired = TRUE)
+# Print the result
+print(a)
+
+# result 
+#Wilcoxon signed rank test with continuity correction
+#data:  pre_data and post_data
+#V = 1, p-value = 0.0008855
+#alternative hypothesis: true location shift is not equal to 0
+
+# The 15 into 3 categories (1) Ecological Sensitivity  (2) Behavour Change  (3) Mindfullness
+#------------------------------------------
+# (1) Ecological Sensitivity (ES) 
+#------------------------------------------
+pre_ES <-c(4.1,4,2.8,4.5,4.3)
+post_ES <- c(4.82,5,4.91,5,5)
+# Perform the Wilcoxon Signed-Rank Test
+es <- wilcox.test(pre_ES, post_ES, paired = FALSE)
+# Print the result
+print(es)
+# Output 
+# Wilcoxon signed rank exact test
+# data:  pre_ES and post_ES
+# V = 0, p-value = 0.0625
+# alternative hypothesis: true location shift is not equal to 0
+# Non pair 
+#Wilcoxon rank sum test with continuity correction
+#data:  pre_ES and post_ES
+#W = 0, p-value = 0.01116
+#alternative hypothesis: true location shift is not equal to 0
+#------------------------------------------
+# (2) Behavour Change (BC) 
+#------------------------------------------
+pre_BC <-c(2.8,4.6,4,3.4,4.4)
+post_BC <- c(4.82,4.91,5,4.91,5)
+# Perform the Wilcoxon Signed-Rank Test
+bc <- wilcox.test(pre_BC,post_BC, paired = TRUE)
+# Print the result
+print(bc)
+# Output 
+#Wilcoxon signed rank exact test
+#data:  pre_BC and post_BC
+#V = 0, p-value = 0.0625
+#alternative hypothesis: true location shift is not equal to 0
+# Non paired 
+#Wilcoxon rank sum test with continuity correction
+#data:  pre_BC and post_BC
+#W = 0, p-value = 0.01167
+#alternative hypothesis: true location shift is not equal to 0
+
+#------------------------------------------
+# (3) Mindfullness (M)
+#------------------------------------------
+pre_M <-c(2.5,1.6,4.7,3.4,4.3)
+post_M <- c(4.55,4.64,4.55,4.91,5)
+# Perform the Wilcoxon Signed-Rank Test
+m <- wilcox.test(pre_M,post_M, paired = TRUE)
+# Print the result
+print(m)
+# Output 
+#Wilcoxon signed rank exact test
+#data:  pre_M and post_M
+#V = 1, p-value = 0.125
+#alternative hypothesis: true location shift is not equal to 0
+# paired 
+#Wilcoxon rank sum test with continuity correction
+#data:  pre_M and post_M
+#W = 3, p-value = 0.05933
+#alternative hypothesis: true location shift is not equal to 0
